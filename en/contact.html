@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../lang.js"></script>
+    <script src="../nav.js" defer></script>
+    <link rel="alternate" hreflang="ko" href="https://x2r.kr/contact.html">
+    <link rel="alternate" hreflang="en" href="https://x2r.kr/en/contact.html">
+    <link rel="alternate" hreflang="x-default" href="https://x2r.kr/en/contact.html">
+    <title>Contact & Directions - X2R</title>
+    <meta name="description" content="Get in touch with X2R and find directions to our headquarters in Cheongju, Korea.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { background-color: #000; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+            color: #fff; background: #000; overflow-x: hidden; line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s; }
+        a:hover { opacity: 0.7; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; }
+
+        /* 헤더 */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(8px); background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { display: flex; align-items: center; max-width: 150px; height: auto; }
+        .logo img { width: 100%; height: auto; }
+        .nav-links a { margin-left: 30px; font-size: 0.95rem; font-weight: 500; color: #ddd; }
+        .nav-links a.active { color: #fff; font-weight: 700; }
+
+        /* 페이지 타이틀 */
+        .page-header {
+            padding: 190px 0 110px; position: relative;
+            background:
+              radial-gradient(800px 400px at 85% 0%, rgba(59,130,246,0.18), transparent 70%),
+              radial-gradient(600px 300px at 0% 100%, rgba(59,130,246,0.08), transparent 70%);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .page-title { font-size: clamp(2.6rem, 5.5vw, 4.8rem); font-weight: 800; letter-spacing: -2px; line-height: 1.1; margin-bottom: 20px; animation: slideUp 1s ease-out forwards; }
+        .page-desc { font-size: 1.2rem; color: #bbb; max-width: 720px; animation: slideUp 1s ease-out 0.2s forwards; opacity: 0; }
+
+        /* 소개 블록 */
+        section.about-block { padding-top: 120px; padding-bottom: 120px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+        .about-grid.reverse .img-box { order: 2; }
+        .img-box {
+            width: 100%; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .img-box:hover img { transform: scale(1.05); }
+        .text-box .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; color: #3b82f6; margin-bottom: 14px; }
+        .text-box h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.3; letter-spacing: -1px; margin-bottom: 28px; }
+        .text-box p { font-size: 1.05rem; color: #c8c8c8; line-height: 1.9; margin-bottom: 20px; word-break: keep-all; }
+        .text-box p:last-child { margin-bottom: 0; }
+        .intro .text-box h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+
+        /* 숫자 */
+        section.stats { padding: 120px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .section-title { font-size: 0.85rem; letter-spacing: 3px; color: #888; font-weight: 600; margin-bottom: 40px; text-transform: uppercase; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .stat { padding: 36px 28px; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); }
+        .stat .num { font-size: clamp(2.6rem, 4vw, 3.6rem); font-weight: 900; line-height: 1; letter-spacing: -2px; color: #fff; }
+        .stat .label { display: block; margin: 14px 0 10px; font-size: 1rem; font-weight: 700; color: #3b82f6; }
+        .stat .sub { font-size: 0.92rem; color: #999; line-height: 1.6; word-break: keep-all; }
+
+        /* 사업장 */
+        section.locations { padding: 120px 0; }
+        .loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 60px; }
+        .loc { padding: 28px; border-left: 2px solid #3b82f6; background: rgba(255,255,255,0.03); border-radius: 0 16px 16px 0; }
+        .loc h3 { font-size: 1rem; color: #fff; margin-bottom: 10px; }
+        .loc p { color: #aaa; font-size: 0.95rem; word-break: keep-all; }
+        .loc a { color: #fff; border-bottom: 1px solid rgba(255,255,255,0.4); }
+        .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 0.98rem; border: 1px solid rgba(255,255,255,0.35); }
+        .btn.primary { background: #3b82f6; border-color: #3b82f6; }
+        .btn:hover { opacity: 0.85; }
+
+        /* 애니메이션 */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .scroll-hidden { opacity: 0; transform: translateY(60px); transition: all 1s ease-out; }
+        .scroll-show { opacity: 1; transform: translateY(0); }
+
+        footer { padding: 80px 0; text-align: center; color: #555; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.8); }
+
+        /* 언어 전환 토글 */
+        .nav-links .lang-switch { margin-left: 30px; font-size: 0.85rem; color: #777; white-space: nowrap; }
+        .nav-links .lang-switch a { margin-left: 0; padding: 2px 4px; color: #999; font-weight: 500; }
+        .nav-links .lang-switch a.on { color: #fff; font-weight: 700; }
+        /* 하단 언어 선택 */
+        .footer-lang { margin-top: 18px; font-size: 0.85rem; color: #666; }
+        .footer-lang a { color: #888; margin: 0 6px; text-decoration: none; }
+        .footer-lang a:hover { color: #fff; opacity: 1; }
+        .footer-lang a.on { color: #fff; font-weight: 700; }
+
+        @media (max-width: 900px) {
+            header { padding: 16px 20px; }
+            .nav-links a { margin-left: 16px; }
+            .about-grid { grid-template-columns: 1fr; gap: 36px; }
+            .about-grid.reverse .img-box { order: 0; }
+            section.about-block { padding-top: 80px; padding-bottom: 80px; } section.stats, section.locations { padding: 80px 0; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .loc-grid { grid-template-columns: 1fr; }
+            .page-header { padding: 150px 0 80px; }
+        }
+
+        /* Contact 페이지 */
+        section.contact-info { padding: 110px 0 100px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .c-card { padding: 32px 28px; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); }
+        .c-card .ic { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(59,130,246,0.15); color: #3b82f6; margin-bottom: 20px; }
+        .c-card .ic svg { width: 22px; height: 22px; }
+        .c-card h3 { font-size: 0.85rem; letter-spacing: 2px; color: #888; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; }
+        .c-card p { font-size: 1.12rem; font-weight: 600; color: #fff; word-break: keep-all; line-height: 1.6; }
+        .c-card p a { border-bottom: 1px solid rgba(255,255,255,0.35); }
+        .c-card .note { margin-top: 10px; font-size: 0.9rem; font-weight: 400; color: #999; }
+        .c-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+
+        section.directions { padding: 110px 0 120px; }
+        .dir-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: stretch; }
+        .map-box { position: relative; width: 100%; min-height: 440px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); background: #111; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .map-box iframe, .map-box #naverMap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .map-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 30px; text-align: center; color: #aaa;
+            background: radial-gradient(500px 300px at 50% 40%, rgba(3,199,90,0.12), transparent 70%), #0d0d0d; }
+        .map-fallback .pin { width: 56px; height: 56px; color: #03c75a; }
+        .map-fallback strong { color: #fff; font-size: 1.1rem; }
+        .dir-info { display: flex; flex-direction: column; gap: 22px; }
+        .dir-info .loc p { font-size: 1.02rem; color: #ddd; }
+        .dir-info .loc .sub { margin-top: 6px; font-size: 0.88rem; color: #888; }
+        .map-btns { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+        .map-btns .btn { justify-content: center; }
+        .btn.naver { background: #03c75a; border-color: #03c75a; color: #fff; }
+        .btn.google { background: #fff; border-color: #fff; color: #111; }
+        .copy-btn { cursor: pointer; background: none; color: #fff; font: inherit; }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .dir-grid { grid-template-columns: 1fr; }
+            .map-box { min-height: 340px; }
+            section.contact-info, section.directions { padding: 80px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><img src="../x2rlogo.png" alt="X2R Logo"></a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="history.html">History</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html" class="active">Contact</a>
+            <span class="lang-switch"><a href="../contact.html" data-lang="ko">KO</a> / <a href="contact.html" data-lang="en" class="on">EN</a></span>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Contact</h1>
+            <p class="page-desc">Project inquiries, partnership proposals or quotes - we would love to hear from you.</p>
+        </div>
+    </section>
+
+    <section class="contact-info">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="c-card scroll-hidden">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:x2rmaster@gmail.com">x2rmaster@gmail.com</a></p>
+                    <p class="note">Projects · Partnerships · Quotes</p>
+                </div>
+                <div class="c-card scroll-hidden">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+                    <h3>Headquarters · R&amp;D Center</h3>
+                    <p>48-17 Millennium 4-ro, Cheongwon-gu, Cheongju-si, Chungcheongbuk-do, Republic of Korea</p>
+                </div>
+            </div>
+            <div class="c-links scroll-hidden">
+                <a class="btn primary" href="mailto:x2rmaster@gmail.com">Email Us &rarr;</a>
+                <a class="btn" href="../contact/">Digital Business Card</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="directions" id="directions">
+        <div class="container">
+            <h2 class="section-title">Directions</h2>
+            <div class="dir-grid">
+                <div class="scroll-hidden">
+                    <div class="map-box" id="mapBox">
+                        <iframe title="X2R Headquarters on Google Maps" src="https://maps.google.com/maps?q=48-17%20Millennium%204-ro%2C%20Cheongwon-gu%2C%20Cheongju-si%2C%20Chungcheongbuk-do%2C%20South%20Korea&amp;hl=en&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <div class="dir-info scroll-hidden">
+                    <div class="loc"><h3>Headquarters</h3><p id="hqAddr">48-17 Millennium 4-ro, Cheongwon-gu, Cheongju-si, Chungcheongbuk-do, Republic of Korea</p></div>
+                    <div class="map-btns">
+                            <a class="btn google" href="https://www.google.com/maps/search/?api=1&amp;query=48-17%20Millennium%204-ro%2C%20Cheongwon-gu%2C%20Cheongju-si%2C%20Chungcheongbuk-do%2C%20South%20Korea" target="_blank" rel="noopener">Open in Google Maps</a>
+                            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=48-17%20Millennium%204-ro%2C%20Cheongwon-gu%2C%20Cheongju-si%2C%20Chungcheongbuk-do%2C%20South%20Korea" target="_blank" rel="noopener">Get Directions</a>
+                            <button type="button" class="btn copy-btn" id="copyAddr">Copy Address</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 X2R Corp. All Rights Reserved.</p>
+        <p style="color: #888; margin-top: 10px; font-size: 0.8rem;">Headquarters: 48-17 Millennium 4-ro, Cheongwon-gu, Cheongju-si, Chungcheongbuk-do, Republic of Korea</p>
+        <div class="footer-lang">&#127760; <a href="../contact.html" data-lang="ko" lang="ko">한국어</a> | <a href="contact.html" data-lang="en" lang="en" class="on">English</a></div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('scroll-show'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.scroll-hidden').forEach((el) => observer.observe(el));
+
+        document.getElementById('copyAddr').addEventListener('click', function () {
+            var b = this, t = document.getElementById('hqAddr').textContent.replace(/\s+/g, ' ').trim(), old = b.textContent;
+            function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = old; }, 1600); }
+            if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
+        });
+    </script>
+
+</body>
+</html>

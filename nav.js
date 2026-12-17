@@ -22,7 +22,7 @@
       'header.nav-open .nav-links>a{transform:none;opacity:1}' +
       'header .nav-links>a.active{color:#fff!important}' +
       'header .nav-links>a.active::after{content:"";display:inline-block;width:8px;height:8px;margin-left:12px;border-radius:50%;background:#3b82f6;vertical-align:middle}' +
-      'header.nav-open .nav-links>a:nth-child(2){transition-delay:.04s}header.nav-open .nav-links>a:nth-child(3){transition-delay:.08s}header.nav-open .nav-links>a:nth-child(4){transition-delay:.12s}' +
+      'header.nav-open .nav-links>a:nth-child(2){transition-delay:.04s}header.nav-open .nav-links>a:nth-child(3){transition-delay:.08s}header.nav-open .nav-links>a:nth-child(4){transition-delay:.12s}header.nav-open .nav-links>a:nth-child(5){transition-delay:.16s}' +
       'header .nav-links .lang-switch{margin:36px 0 0!important;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);width:100%;font-size:1rem!important}' +
       'header .nav-links .lang-switch a{font-size:1rem!important;padding:6px 8px!important}' +
       'body.nav-lock{overflow:hidden}' +
