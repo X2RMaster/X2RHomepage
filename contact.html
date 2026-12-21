@@ -11,6 +11,8 @@
     <title>X2R 문의 · 찾아오는 길 - Contact X2R</title>
     <meta name="description" content="엑스투알(X2R) 연락처와 본사 찾아오는 길을 안내합니다.">
     <style>
+        /* 한글 단어 중간 줄바꿈 방지 */
+        html { word-break: keep-all; overflow-wrap: break-word; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { background-color: #000; }
         body {
@@ -134,6 +136,14 @@
         .dir-info .loc .sub { margin-top: 6px; font-size: 0.88rem; color: #888; }
         .map-btns { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
         .map-btns .btn { justify-content: center; }
+        .map-link { display: block; color: #fff; }
+        .map-link:hover { opacity: 1; }
+        .map-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .map-link:hover .map-img { transform: scale(1.03); }
+        .map-copy { display: none; }
+        .map-img ~ .map-copy { display: block; position: absolute; left: 12px; bottom: 10px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.8); color: #333; font-size: 11px; line-height: 1.4; }
+        .map-badge { display: none; }
+        .map-img ~ .map-badge { display: block; position: absolute; right: 16px; bottom: 16px; padding: 10px 16px; border-radius: 999px; background: #03c75a; color: #fff; font-size: 0.9rem; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
         .btn.naver { background: #03c75a; border-color: #03c75a; color: #fff; }
         .btn.google { background: #fff; border-color: #fff; color: #111; }
         .copy-btn { cursor: pointer; background: none; color: #fff; font: inherit; }
@@ -195,15 +205,17 @@
             <h2 class="section-title">찾아오는 길</h2>
             <div class="dir-grid">
                 <div class="scroll-hidden">
-                    <div class="map-box" id="mapBox">
-                        <iframe title="구글 지도 - 엑스투알 본사" src="https://maps.google.com/maps?q=%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%EC%B2%AD%EC%9B%90%EA%B5%AC%20%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%844%EB%A1%9C%2048-17&amp;hl=ko&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
+                    <a class="map-box map-link" id="mapBox" href="https://map.naver.com/p/search/%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%EC%B2%AD%EC%9B%90%EA%B5%AC%20%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%844%EB%A1%9C%2048-17" target="_blank" rel="noopener" aria-label="네이버 지도에서 엑스투알 본사 위치 보기">
+                        <div class="map-fallback"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><strong>충청북도 청주시 청원구 밀레니엄4로 48-17</strong><span class="btn naver">네이버 지도에서 위치 보기</span></div>
+                        <img class="map-img" src="images/contact/naver-map.png" alt="엑스투알 본사 위치 (네이버 지도)" loading="lazy" onerror="this.remove()">
+                        <span class="map-copy">&copy; NAVER Corp.</span>
+                        <span class="map-badge">네이버 지도에서 크게 보기 &#8599;</span>
+                    </a>
                 </div>
                 <div class="dir-info scroll-hidden">
                     <div class="loc"><h3>본사 위치</h3><p id="hqAddr">충청북도 청주시 청원구 밀레니엄4로 <span style="white-space:nowrap">48-17</span></p></div>
                     <div class="map-btns">
-                            <a class="btn google" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%EC%B2%AD%EC%9B%90%EA%B5%AC%20%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%844%EB%A1%9C%2048-17" target="_blank" rel="noopener">구글 지도에서 보기</a>
-                            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%EC%B2%AD%EC%9B%90%EA%B5%AC%20%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%844%EB%A1%9C%2048-17" target="_blank" rel="noopener">길찾기</a>
+                            <a class="btn naver" href="https://map.naver.com/p/search/%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%EC%B2%AD%EC%9B%90%EA%B5%AC%20%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%844%EB%A1%9C%2048-17" target="_blank" rel="noopener">네이버 지도에서 보기 / 길찾기</a>
                             <button type="button" class="btn copy-btn" id="copyAddr">주소 복사</button>
                     </div>
                 </div>
